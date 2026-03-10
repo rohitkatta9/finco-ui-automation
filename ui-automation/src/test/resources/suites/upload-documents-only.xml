@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Upload Documents flow only: modal plus Add Bank and Add Marketplace sections (requires logged-in session; tests open /home and open modal) -->
+<suite name="Upload Documents Only" verbose="1">
+    <test name="Upload documents and forms">
+        <classes>
+            <class name="com.fincobox.uiautomation.tests.UploadDocumentsPageTest"/>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,41 @@
+# Admin portal (Django admin) UI inventory.
+# Base URL is the admin root (e.g. https://uat-api.fincobox.com). Routes are relative to that.
+# Use with INVENTORY_DIR=docs/automation/admin and BASE_URL=<admin base URL>.
+
+pages:
+  - route: /admin/login/
+    pageId: admin_login
+    description: Admin login page
+    elements:
+      - key: admin_login.username
+        selector: "#id_username"
+        type: input
+        label: "Username"
+        expectedState: visible
+        condition: default
+      - key: admin_login.password
+        selector: "#id_password"
+        type: input
+        label: "Password"
+        expectedState: visible
+        condition: default
+      - key: admin_login.submit
+        selector: "input[type='submit'], input[value='Log in']"
+        type: button
+        expectedState: enabled
+        condition: default
+
+  - route: /admin/leads/
+    pageId: admin_leads
+    description: Admin Leads list page
+    elements:
+      - key: admin_leads.result_list
+        selector: "#result_list"
+        type: element
+        expectedState: visible
+        condition: default
+      - key: admin_leads.search
+        selector: "#searchbar"
+        type: input
+        expectedState: visible
+        condition: default

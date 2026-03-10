@@ -1,0 +1,1005 @@
+# UI inventory for automation: route -> elements with selectors, labels, expected state, and testType.
+# testType: UI (visibility/presence), Functional (click/navigation), Non-Functional (e.g. validation). Run by type via env TEST_TYPES=UI,Functional.
+#
+# Naming conventions for element keys:
+#   - Input fields: suffix _inputbox (e.g. email_inputbox, password_inputbox, company_name_inputbox)
+#   - Links: suffix LinkText (e.g. signUpLinkText, forgotPasswordLinkText, signInLinkText)
+#   - Labels / text: suffix Label (e.g. emailLabel, passwordLabel, welcomeLabel, formTitleLabel)
+#   - Buttons: suffix Button or ButtonText (e.g. signInButton, logInButtonText, sendOtpButton)
+
+pages:
+  - route: /login
+    pageId: login
+    description: Login page
+    enabled: true
+    elements:
+      # Left panel: branding and benefits
+      - key: login.logo
+        selector: "img.fincoSgn_logo, img[src*='fincobox_sgn']"
+        type: image
+        label: "Fincobox logo"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.headline
+        selector: "text=Unlock growth capital for your business now"
+        type: text
+        label: "Headline"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.benefit1
+        selector: "text=Get access to working capital within 24 hours"
+        type: text
+        label: "Benefit 1"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.benefit2
+        selector: "text=Get up to 100% financing of your invoices"
+        type: text
+        label: "Benefit 2"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.benefit3
+        selector: "text=Experience an end-to-end paperless process"
+        type: text
+        label: "Benefit 3"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.benefit_icons
+        selector: "img[src*='lt_capPoint']"
+        type: image
+        label: "Benefit list icons"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # Right panel: form
+      - key: login.welcomeLabel
+        selector: "text=Welcome to Fincobox"
+        type: text
+        label: "Form title"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.email_inputbox
+        selector: "#email"
+        type: input
+        label: "Email"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.emailLabel
+        selector: "xpath://label[contains(text(),'Email')]"
+        type: text
+        label: "Email label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.password_inputbox
+        selector: "#password1"
+        type: input
+        label: "Password"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.passwordLabel
+        selector: "xpath://label[contains(text(),'Password')]"
+        type: text
+        label: "Password label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.password_visibility_toggle
+        selector: ".anvEye_iconTogle"
+        type: element
+        label: "Password show/hide icon"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.forgotPasswordLinkText
+        selector: "a[href*='forgot-password']"
+        type: link
+        label: "Forgot Password?"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      - key: login.signInButton
+        selector: "#refUrl"
+        type: button
+        label: "Log in"
+        expectedState: enabled
+        condition: default
+        testType: Functional
+      - key: login.logInButtonText
+        selector: "text=Log in"
+        type: text
+        label: "Log in button text"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.dontHaveAccountLabel
+        selector: "text=Don't have an account?"
+        type: text
+        label: "Sign up prompt"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: login.signUpLinkText
+        selector: "a[href*='signup']"
+        type: link
+        label: "Sign up now"
+        expectedState: visible
+        condition: default
+        testType: Functional
+
+  - route: /signup
+    pageId: signup
+    description: Signup page
+    enabled: true
+    elements:
+      # Left panel: branding and benefits (AuthLayout)
+      - key: signup.logo
+        selector: "img.fincoSgn_logo, img[src*='fincobox_sgn']"
+        type: image
+        label: "Fincobox logo"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.headline
+        selector: "text=Unlock growth capital for your business now"
+        type: text
+        label: "Headline"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.benefit1
+        selector: "text=Get access to working capital within 24 hours"
+        type: text
+        label: "Benefit 1"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.benefit2
+        selector: "text=Get up to 100% financing of your invoices"
+        type: text
+        label: "Benefit 2"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.benefit3
+        selector: "text=Experience an end-to-end paperless process"
+        type: text
+        label: "Benefit 3"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.benefit_icons
+        selector: "img[src*='lt_capPoint']"
+        type: image
+        label: "Benefit list icons"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # Right panel: form
+      - key: signup.formTitleLabel
+        selector: "text=We need a few details to enable your business growth"
+        type: text
+        label: "Form title"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.company_name_inputbox
+        selector: "#company_name"
+        type: input
+        label: "Company Name"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.company_type
+        selector: "div.basic-single"
+        type: element
+        label: "Company Type dropdown"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.company_website_inputbox
+        selector: "#company_website"
+        type: input
+        label: "Company Website"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.first_name_inputbox
+        selector: "input[name='first_name']"
+        type: input
+        label: "First Name"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.last_name_inputbox
+        selector: "input[name='last_name']"
+        type: input
+        label: "Last Name"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.phone_country_dropdown
+        # react-tel-input: clickable trigger that opens country list (selected-flag has role=button)
+        selector: ".react-tel-input .selected-flag"
+        type: element
+        label: "Phone country code dropdown"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.phone_number_inputbox
+        selector: "input[name='phone_number']"
+        type: input
+        label: "Mobile Number"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.email_inputbox
+        selector: "#email"
+        type: input
+        label: "Email"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.password_inputbox
+        selector: "#password1"
+        type: input
+        label: "Password"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.password_visibility_toggle
+        selector: ".anvEye_iconTogle"
+        type: element
+        label: "Password show/hide icon"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.accept_tnc
+        selector: "input[name='accept_tnc']"
+        type: checkbox
+        label: "Terms and Conditions"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.termsAndConditionsLinkText
+        selector: "a[href*='terms-and-conditions']"
+        type: link
+        label: "Terms and Conditions link"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      - key: signup.privacyPolicyLinkText
+        selector: "a[href*='privacy-policy']"
+        type: link
+        label: "Privacy Policy link"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      - key: signup.accept_nda
+        selector: "input[name='accept_nda']"
+        type: checkbox
+        label: "Non Disclosure Agreement"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.ndaLinkText
+        selector: "a[href*='nda']"
+        type: link
+        label: "Non Disclosure Agreement link"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      - key: signup.whatsapp_optin
+        selector: "input[name='whatsapp_optin']"
+        type: checkbox
+        label: "WhatsApp notifications"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.sendOtpButton
+        selector: "#refUrl"
+        type: button
+        label: "Send OTP"
+        expectedState: enabled
+        condition: default
+        testType: Functional
+      - key: signup.sendOtpButtonText
+        selector: "text=Send OTP"
+        type: text
+        label: "Send OTP button text"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.alreadyHaveAccountLabel
+        selector: "text=Already have an account?"
+        type: text
+        label: "Sign In prompt"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.signInLinkText
+        selector: "a[href*='login']"
+        type: link
+        label: "Sign In"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      # Mandatory asterisk indicators (required field markers)
+      - key: signup.companyNameMandatoryAsteriskLabel
+        selector: "xpath://label[@for='company_name'] | //label[contains(.,'Company Name') and contains(.,'*')] | //label[contains(.,'Company name') and contains(.,'*')] | //label[contains(.,'Company Name')]"
+        type: text
+        label: "Company Name mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.companyTypeMandatoryAsteriskLabel
+        selector: "xpath://label[@for='company_type'] | //label[contains(.,'Company') and contains(.,'Type')] | //*[contains(.,'Company Type') and contains(.,'*')] | //*[contains(.,'Company type')] | //label[contains(.,'Company Type')] | //div[contains(.,'Company Type')] | //span[contains(.,'Company Type')]"
+        type: text
+        label: "Company Type mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.firstNameMandatoryAsteriskLabel
+        selector: "xpath://label[@for='first_name'] | //label[contains(.,'First Name') and contains(.,'*')] | //label[contains(.,'First Name')]"
+        type: text
+        label: "First Name mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.lastNameMandatoryAsteriskLabel
+        selector: "xpath://label[@for='last_name'] | //label[contains(.,'Last Name') and contains(.,'*')] | //label[contains(.,'Last Name')]"
+        type: text
+        label: "Last Name mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.phoneMandatoryAsteriskLabel
+        selector: "xpath://label[@for='phone_number'] | //label[contains(.,'Mobile') and contains(.,'*')] | //label[contains(.,'Phone') and contains(.,'*')] | //label[contains(.,'Mobile')] | //label[contains(.,'Phone')]"
+        type: text
+        label: "Mobile/Phone mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.emailMandatoryAsteriskLabel
+        selector: "xpath://label[@for='email'] | //label[contains(.,'Email') and contains(.,'*')] | //*[@for='email'][contains(.,'*')] | //label[contains(.,'Email')]"
+        type: text
+        label: "Email mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.passwordMandatoryAsteriskLabel
+        selector: "xpath://label[@for='password1'] | //label[contains(.,'Password') and contains(.,'*')] | //*[@for='password1'][contains(.,'*')] | //label[contains(.,'Password')]"
+        type: text
+        label: "Password mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # Watermarks (placeholder text on inputs)
+      - key: signup.company_name_placeholder_inputbox
+        selector: "#company_name[placeholder]"
+        type: input
+        label: "Company Name watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.company_website_placeholder_inputbox
+        selector: "#company_website[placeholder]"
+        type: input
+        label: "Company Website watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.first_name_placeholder_inputbox
+        selector: "input[name='first_name'][placeholder]"
+        type: input
+        label: "First Name watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.last_name_placeholder_inputbox
+        selector: "input[name='last_name'][placeholder]"
+        type: input
+        label: "Last Name watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.phone_number_placeholder_inputbox
+        selector: "input[name='phone_number'][placeholder]"
+        type: input
+        label: "Mobile Number watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.email_placeholder_inputbox
+        selector: "#email[placeholder]"
+        type: input
+        label: "Email watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: signup.password_placeholder_inputbox
+        selector: "#password1[placeholder]"
+        type: input
+        label: "Password watermark (placeholder)"
+        expectedState: visible
+        condition: default
+        testType: UI
+
+  - route: /verification
+    pageId: otp_verification
+    description: OTP verification page (after Send OTP on signup)
+    skipDirectNavigation: true
+    enabled: true
+    elements:
+      # Left panel: headline and benefits (same as login/signup)
+      - key: otp.headlineLabel
+        selector: "text=Unlock growth capital for your business now"
+        type: text
+        label: "Headline"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.benefit1
+        selector: "text=Get access to working capital within 24 hours"
+        type: text
+        label: "Benefit 1"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.benefit2
+        selector: "text=Get up to 100% financing of your invoices"
+        type: text
+        label: "Benefit 2"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.benefit3
+        selector: "text=Experience an end-to-end paperless process"
+        type: text
+        label: "Benefit 3"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # Right panel: OTP form
+      - key: otp.instructionLabel
+        selector: "text=Enter the 4-digit OTP sent to"
+        type: text
+        label: "OTP instruction text"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.otp_inputbox
+        selector: "input[placeholder='OTP'], input[name='otp'], #otp, input[type='text'][inputmode='numeric']"
+        type: input
+        label: "OTP input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.resendOtpTimerLabel
+        selector: "xpath://*[contains(.,'Resend OTP') and contains(.,'second')]"
+        type: text
+        label: "Resend OTP countdown (e.g. Resend OTP in 30 seconds)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.resendOtpLinkText
+        selector: "text=Resend OTP"
+        type: link
+        label: "Resend OTP (link or timer text)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: otp.resendOtpLink
+        selector: "xpath://*[contains(.,'Resend OTP')]"
+        type: link
+        label: "Resend OTP (becomes clickable after countdown)"
+        expectedState: visible
+        condition: default
+        testType: Functional
+      - key: otp.verifyOtpButton
+        selector: "xpath://button[contains(.,'Verify OTP')]"
+        type: button
+        label: "Verify OTP"
+        expectedState: enabled
+        condition: default
+        testType: Functional
+      - key: otp.verifyOtpButtonText
+        selector: "text=Verify OTP"
+        type: text
+        label: "Verify OTP button text"
+        expectedState: visible
+        condition: default
+        testType: UI
+
+  - route: /home
+    pageId: landing
+    description: Landing page after OTP verification (dashboard)
+    skipDirectNavigation: true
+    enabled: true
+    elements:
+      - key: landing.greeting
+        selector: "text=Hi,"
+        type: text
+        label: "Greeting (Hi, ...)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.myProfile
+        selector: "text=My Profile"
+        type: text
+        label: "My Profile"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.myProfileLink
+        selector: "text=My Profile"
+        type: link
+        label: "My Profile link (upper right)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.applicationStep
+        selector: "text=Application"
+        type: text
+        label: "Application step"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.uploadDocumentsTitle
+        selector: "text=Upload Documents"
+        type: text
+        label: "Upload Documents"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.uploadDocumentsSubheader
+        selector: "text=Please upload your financial documents."
+        type: text
+        label: "Upload Documents card sub header"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.uploadDocumentsPendingStatus
+        selector: "text=Pending"
+        type: text
+        label: "Upload Documents status Pending"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.uploadButton
+        selector: "xpath://button[contains(.,'UPLOAD')]"
+        type: button
+        label: "Upload button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.uploadButtonText
+        selector: "text=UPLOAD"
+        type: text
+        label: "Upload button text (UPLOAD)"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: landing.nextButton
+        selector: "button[aria-label='Next']"
+        type: button
+        label: "Next button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # First-time landing: Next is disabled (class p-disabled, disabled attr); label below is the expected hover/tooltip message
+      - key: landing.nextButtonDisabledTooltip
+        selector: "button[aria-label='Next']"
+        type: element
+        label: "Please upload documents to continue"
+        expectedState: visible
+        condition: default
+        testType: UI
+
+  - route: /home
+    pageId: upload_documents
+    description: Upload Documents modal (opened by clicking Upload on landing)
+    skipDirectNavigation: true
+    enabled: true
+    elements:
+      - key: upload.title
+        selector: "text=Upload Documents"
+        type: text
+        label: "Modal title"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.closeButton
+        selector: "xpath://*[contains(@aria-label,'close') or contains(@class,'close')] | button[aria-label='Close']"
+        type: element
+        label: "Close (X) button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.generalInfoTitle
+        selector: "text=General Information"
+        type: text
+        label: "General Information section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.generalInfoDescription
+        selector: "text=Please fill the form in order to apply for loan"
+        type: text
+        label: "General Information description"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.salesPlatformLabel
+        selector: "text=Sales Platform"
+        type: text
+        label: "Sales Platform label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.salesPlatformMandatory
+        selector: "xpath://*[contains(.,'Sales Platform') and contains(.,'*')]"
+        type: text
+        label: "Sales Platform mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.salesPlatformDropdown
+        selector: "xpath://*[contains(.,'Sales Platform') or contains(.,'Select Platform') or contains(.,'Amazon')]"
+        type: element
+        label: "Sales Platform dropdown"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.typeOfFinancingLabel
+        selector: "text=Type of Financing"
+        type: text
+        label: "Type of Financing label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.typeOfFinancingMandatory
+        selector: "xpath://*[contains(.,'Type of Financing') and contains(.,'*')]"
+        type: text
+        label: "Type of Financing mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.typeOfFinancingDropdown
+        selector: "xpath://*[contains(.,'Type of Financing') or contains(.,'Invoice Discounting') or contains(.,'Select Financing')]"
+        type: element
+        label: "Type of Financing dropdown"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.requestedLoanAmountLabel
+        selector: "text=Requested Loan Amount"
+        type: text
+        label: "Requested Loan Amount label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.requestedLoanAmountMandatory
+        selector: "xpath://*[contains(.,'Requested Loan Amount') and contains(.,'*')]"
+        type: text
+        label: "Requested Loan Amount mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.requestedLoanAmountInput
+        selector: "xpath://input[contains(@placeholder,'Requested Loan Amount') or contains(@name,'loan') or contains(@name,'amount')]"
+        type: input
+        label: "Requested Loan Amount input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.aecbSectionTitle
+        selector: "text=AECB Credit Report"
+        type: text
+        label: "AECB Credit Report section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.aecbInstruction
+        selector: "text=Please upload your recent AECB credit report"
+        type: text
+        label: "AECB instruction"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.aecbChooseFiles
+        selector: "text=Choose files"
+        type: element
+        label: "AECB Choose files"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.bankStatementsTitle
+        selector: "text=Bank Statements"
+        type: text
+        label: "Bank Statements section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.bankStatementsMandatory
+        selector: "xpath://*[contains(.,'Bank Statements') and contains(.,'*')]"
+        type: text
+        label: "Bank Statements mandatory asterisk"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.bankStatementsNoBanks
+        selector: "text=No banks added yet"
+        type: text
+        label: "No banks added yet"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.addBankButton
+        selector: "text=Add Bank"
+        type: button
+        label: "+ Add Bank button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.auditedFinancialsTitle
+        selector: "text=Audited Financials"
+        type: text
+        label: "Audited Financials section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.auditedInstruction
+        selector: "text=audited balance sheet, profit & loss statement"
+        type: text
+        label: "Audited Financials instruction"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.vatReturnsTitle
+        selector: "text=VAT Returns"
+        type: text
+        label: "VAT Returns section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.paymentGatewayTitle
+        selector: "text=Payment Gateway"
+        type: text
+        label: "Payment Gateway / Marketplace section"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.noMarketplaceAdded
+        selector: "text=No Marketplace added yet"
+        type: text
+        label: "No Marketplace added yet"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.addMarketplaceButton
+        selector: "text=Add Marketplace"
+        type: button
+        label: "+ Add Marketplace / Payment Gateway button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.addMarketplaceButtonText
+        selector: "text=Add Marketplace / Payment Gateway"
+        type: text
+        label: "Button name: + Add Marketplace / Payment Gateway"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: upload.saveAndContinueButton
+        selector: "text=Save & Continue"
+        type: button
+        label: "Save & Continue"
+        expectedState: visible
+        condition: default
+        testType: Functional
+
+  - route: /home
+    pageId: upload_documents_add_bank
+    description: Add Bank form (visible after clicking + Add Bank in Upload Documents modal)
+    skipDirectNavigation: true
+    enabled: true
+    elements:
+      - key: addbank.bankNameLabel
+        selector: "text=Bank Name"
+        type: text
+        label: "Bank Name label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addbank.bankNameInput
+        selector: "xpath://input[contains(@placeholder,'bank name') or contains(@placeholder,'Bank name')] | //*[contains(.,'Bank Name')]/following::input[1]"
+        type: input
+        label: "Bank Name input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addbank.accountNumberLabel
+        selector: "text=Account Number"
+        type: text
+        label: "Account Number label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addbank.accountNumberInput
+        selector: "xpath://input[contains(@placeholder,'account number') or contains(@placeholder,'Account number')] | //*[contains(.,'Account Number')]/following::input[1]"
+        type: input
+        label: "Account Number input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addbank.cancelButton
+        selector: "text=Cancel"
+        type: button
+        label: "Cancel button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addbank.saveBankButton
+        selector: "text=Save Bank"
+        type: button
+        label: "Save Bank button"
+        expectedState: visible
+        condition: default
+        testType: Functional
+
+  - route: /home
+    pageId: upload_documents_add_marketplace
+    description: Add Marketplace / Payment Gateway form (visible after clicking + Add Marketplace in Upload Documents modal)
+    skipDirectNavigation: true
+    enabled: true
+    elements:
+      - key: addmarketplace.vatReturnsSubheader
+        selector: "text=VAT Returns"
+        type: text
+        label: "Subheader VAT Returns"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.paymentGatewaySubheader
+        selector: "text=Payment Gateway"
+        type: text
+        label: "Subheader Payment Gateway / Marketplace Sales Data"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.marketplaceNameLabel
+        selector: "text=Marketplace"
+        type: text
+        label: "Marketplace/ Payment Gateway Name label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.marketplaceNameInput
+        selector: "xpath://input[contains(@placeholder,'Marketplace') or contains(@placeholder,'Payment Gateway')] | //*[contains(.,'Marketplace') or contains(.,'Payment Gateway')]/following::input[1]"
+        type: input
+        label: "Marketplace/ Payment Gateway Name input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.countryLabel
+        selector: "text=Country"
+        type: text
+        label: "Country label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.countryInput
+        selector: "xpath://input[contains(@placeholder,'Country') or contains(@placeholder,'country')] | //*[contains(.,'Country')]/following::input[1]"
+        type: input
+        label: "Country input"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.cancelButton
+        selector: "text=Cancel"
+        type: button
+        label: "Cancel button"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: addmarketplace.saveButton
+        selector: "text=Save"
+        type: button
+        label: "Save button"
+        expectedState: visible
+        condition: default
+        testType: Functional
+
+  - route: /forgot-password
+    pageId: forgot_password
+    description: Forgot password page
+    enabled: true
+    elements:
+      # Left panel: branding and benefits (AuthLayout)
+      - key: forgot.logo
+        selector: "img.fincoSgn_logo, img[src*='fincobox_sgn']"
+        type: image
+        label: "Fincobox logo"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.headline
+        selector: "text=Unlock growth capital for your business now"
+        type: text
+        label: "Headline"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.benefit1
+        selector: "text=Get access to working capital within 24 hours"
+        type: text
+        label: "Benefit 1"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.benefit2
+        selector: "text=Get up to 100% financing of your invoices"
+        type: text
+        label: "Benefit 2"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.benefit3
+        selector: "text=Experience an end-to-end paperless process"
+        type: text
+        label: "Benefit 3"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.benefit_icons
+        selector: "img[src*='lt_capPoint']"
+        type: image
+        label: "Benefit list icons"
+        expectedState: visible
+        condition: default
+        testType: UI
+      # Right panel: form
+      - key: forgot.formTitleLabel
+        selector: "text=Reset Password"
+        type: text
+        label: "Form title"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.emailLabel
+        selector: "xpath://label[contains(text(),'Email')]"
+        type: text
+        label: "Email label"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.email_inputbox
+        selector: "input[name='email'], input[type='email']"
+        type: input
+        label: "Email"
+        expectedState: visible
+        condition: default
+        testType: UI
+      - key: forgot.submitButton
+        selector: "button[type='submit']"
+        type: button
+        label: "Submit"
+        expectedState: enabled
+        condition: default
+        testType: Functional
+      - key: forgot.submitButtonText
+        selector: "text=Submit"
+        type: text
+        label: "Submit button text"
+        expectedState: visible
+        condition: default
+        testType: UI

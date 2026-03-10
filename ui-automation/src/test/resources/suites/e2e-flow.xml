@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- End-to-end flow: Login → Sign up UI → Sign up flow → OTP → Landing → Upload Documents (single browser session) -->
+<suite name="E2E Flow" verbose="1">
+    <test name="Full merchant journey">
+        <classes>
+            <class name="com.fincobox.uiautomation.tests.MerchantJourneyTest"/>
+        </classes>
+    </test>
+</suite>

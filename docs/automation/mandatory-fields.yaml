@@ -1,0 +1,42 @@
+# Mandatory fields per page for regression detection.
+# If a field listed here is missing, not visible, or no longer shows validation when empty,
+# the pipeline will flag it as a mandatory-field regression.
+# Selectors must match ui-inventory.yaml. validationMessage is optional (substring match).
+
+pages:
+  - route: /login
+    pageId: login
+    mandatoryFields:
+      - key: login.email
+        selector: "#email"
+        validationMessage: "required"
+      - key: login.password
+        selector: "#password1"
+        validationMessage: "required"
+
+  - route: /signup
+    pageId: signup
+    mandatoryFields:
+      - key: signup.company_name
+        selector: "#company_name"
+      - key: signup.email
+        selector: "#email"
+      - key: signup.password
+        selector: "#password1"
+      - key: signup.accept_tnc
+        selector: "input[name='accept_tnc']"
+        validationMessage: "accept"
+
+  - route: /forgot-password
+    pageId: forgot_password
+    mandatoryFields:
+      - key: forgot.email
+        selector: "input[name='email'], input[type='email']"
+
+  - route: /reset-password
+    pageId: reset_password
+    mandatoryFields:
+      - key: reset.otp
+        selector: "#email_otp"
+      - key: reset.password
+        selector: "#password1"

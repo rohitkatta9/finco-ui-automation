@@ -1,0 +1,17 @@
+# Build and report output
+ui-automation/target/
+ui-automation-reports/
+**/extent-reports/
+
+# Automation test credentials (do not commit real data)
+docs/automation/test-credentials.yaml
+test-credentials.yaml
+
+# Logs
+*.log
+
+# Editor and OS
+.idea
+.vscode
+.DS_Store
+*.sw?

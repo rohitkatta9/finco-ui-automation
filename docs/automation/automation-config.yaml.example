@@ -1,0 +1,18 @@
+# Example automation config. Copy to automation-config.yaml and set values.
+# Env vars (PLATFORM, BASE_URL, ANDROID_APP, etc.) override these.
+
+platform: web   # web | android | ios
+baseUrl: http://localhost:4173
+
+# Appium server (for Android/iOS). Default: http://127.0.0.1:4723
+# appiumUrl: http://127.0.0.1:4723
+
+android:
+  appPath: /path/to/app.apk
+  deviceName: Android Emulator
+  # udid: <device-id>
+
+ios:
+  appPath: /path/to/app.app
+  deviceName: iPhone 15
+  # udid: <device-id>

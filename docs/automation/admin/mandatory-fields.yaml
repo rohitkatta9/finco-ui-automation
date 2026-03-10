@@ -1,0 +1,10 @@
+# Mandatory fields for admin portal (Django admin login).
+
+pages:
+  - route: /admin/login/
+    pageId: admin_login
+    mandatoryFields:
+      - key: admin_login.username
+        selector: "#id_username"
+      - key: admin_login.password
+        selector: "#id_password"

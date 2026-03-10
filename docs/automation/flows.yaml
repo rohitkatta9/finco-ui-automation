@@ -1,0 +1,37 @@
+# Functional / navigation test cases: click on source page, assert redirect and destination page.
+# testType: Functional (default). Run by type via env TEST_TYPES=UI,Functional.
+# To create a new user (full signup: form + checkboxes + submit), set RUN_SIGNUP_FLOW=true (see docs/automation/README.md).
+
+flows:
+  - id: signup_page_ready
+    description: "Sign up page loads and form is ready (full signup with RUN_SIGNUP_FLOW=true)"
+    fromRoute: /signup
+    clickKey: signup.logo
+    toRoute: /signup
+    testType: Functional
+    verifyKeys:
+      - signup.form_title
+      - signup.company_name
+      - signup.email
+      - signup.submit
+
+  - id: login_to_forgot_password
+    description: "Click 'Forgot Password?' on Login page redirects to Forgot password page"
+    fromRoute: /login
+    clickKey: login.forgot_link
+    toRoute: /forgot-password
+    testType: Functional
+    verifyKeys:
+      - forgot.title
+      - forgot.email
+
+  - id: login_to_signup
+    description: "Click 'Sign up now' on Login page redirects to Sign up page"
+    fromRoute: /login
+    clickKey: login.signup_link
+    toRoute: /signup
+    testType: Functional
+    verifyKeys:
+      - signup.form_title
+      - signup.company_name
+      - signup.submit

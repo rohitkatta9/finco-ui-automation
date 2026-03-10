@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- OTP verification page only (run after signup flow or when already on OTP page) -->
+<suite name="OTP Only" verbose="1">
+    <test name="OTP verification page tests">
+        <classes>
+            <class name="com.fincobox.uiautomation.tests.OtpVerificationPageTest"/>
+        </classes>
+    </test>
+</suite>
